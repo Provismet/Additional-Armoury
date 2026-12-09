@@ -1,9 +1,6 @@
 package com.provismet.additionalarmoury.datagen.generator;
 
-import com.provismet.additionalarmoury.item.DaggerItem;
-import com.provismet.additionalarmoury.item.MaceItem;
 import com.provismet.additionalarmoury.references.AAItemIds;
-import com.provismet.additionalarmoury.registries.AAItems;
 import com.provismet.additionalarmoury.utility.tags.AAItemTags;
 import com.provismet.combatplus.api.tag.CombatPlusItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -60,6 +57,18 @@ public class ItemTagGenerator extends ItemTagsProvider {
 
         this.builder(AAItemTags.STAFF_ENCHANTABLE)
             .add(AAItemIds.STAFF);
+
+        this.builder(AAItemTags.OVERNETHER_TOOL_MATERIALS)
+            .add(AAItemIds.OVERNETHER_INGOT);
+
+        this.builder(AAItemTags.ENDERNETHER_TOOL_MATERIALS)
+            .add(AAItemIds.ENDERNETHER_INGOT);
+
+        this.builder(AAItemTags.REPAIRS_OVERNETHER_ARMOUR)
+            .add(AAItemIds.OVERNETHER_INGOT);
+
+        this.builder(AAItemTags.REPAIRS_ENDERNETHER_ARMOUR)
+            .add(AAItemIds.ENDERNETHER_INGOT);
 
         this.builder(CombatPlusItemTags.MELEE_WEAPON)
             .addOptionalTag(AAItemTags.MACES);

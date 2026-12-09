@@ -4,6 +4,7 @@ import com.provismet.additionalarmoury.api.AdditionalArmouryEntrypointClient;
 import com.provismet.additionalarmoury.registries.AAEntityRenderers;
 import com.provismet.additionalarmoury.registries.AAParticleFactories;
 
+import com.provismet.additionalarmoury.registries.AATintSources;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -12,6 +13,7 @@ public class AdditionalArmouryClient implements ClientModInitializer {
     public void onInitializeClient () {
         AAParticleFactories.register();
         AAEntityRenderers.register();
+        AATintSources.register();
 
         FabricLoader.getInstance().getEntrypointContainers(AdditionalArmouryMain.MODID, AdditionalArmouryEntrypointClient.class).forEach(
             entrypoint -> {

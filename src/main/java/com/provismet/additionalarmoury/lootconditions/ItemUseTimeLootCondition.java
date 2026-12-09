@@ -6,9 +6,11 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 public record ItemUseTimeLootCondition (int useTime) implements LootItemCondition {
     public static final MapCodec<ItemUseTimeLootCondition> CODEC = RecordCodecBuilder.mapCodec(
@@ -28,8 +30,19 @@ public record ItemUseTimeLootCondition (int useTime) implements LootItemConditio
     }
 
     @Override
+    @Nullable
+    public Boolean constantValue (ConstantConditionEvaluationContext context) {
+        return !context.contextKeySet().allowed().contains(LootContextParams.THIS_ENTITY) ? false :  null;
+    }
+
+    @Override
+    public void validate (ValidationContext context) {
+
+    }
+
+    @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ItemUseTimeLootCondition> codec () {
         return CODEC;
     }
 }

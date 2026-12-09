@@ -12,8 +12,8 @@ import com.provismet.combatplus.utility.CombatPlusEnchantmentHelper;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ARGB;
@@ -33,8 +33,6 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -52,7 +50,7 @@ public class DaggerItem extends AbstractMeleeWeapon implements DualWeapon {
     }
 
     public static DaggerItem withDefaultSettings (Properties settings) {
-        return new DaggerItem(settings.component(DataComponents.TOOL, DaggerItem.createToolComponent()));
+        return new DaggerItem(settings.delayedComponent(DataComponents.TOOL, DaggerItem::createToolComponent));
     }
 
     public static ItemAttributeModifiers createDefaultDaggerAttributes (ToolMaterial material) {
@@ -77,13 +75,12 @@ public class DaggerItem extends AbstractMeleeWeapon implements DualWeapon {
             .component(CombatPlusDataComponentTypes.MELEE_WEAPON, MeleeWeaponComponent.createDual(material.baseMaterial().attackDamageBonus() + BASE_ATTACK_DAMAGE));
     }
 
-    private static Tool createToolComponent () {
-        HolderGetter<Block> blockLookup = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+    private static Tool createToolComponent (HolderGetter.Provider provider) {
         return new Tool(
             List.of(
-                Tool.Rule.minesAndDrops(HolderSet.direct(Blocks.COBWEB.builtInRegistryHolder()), 15f),
-                Tool.Rule.overrideSpeed(blockLookup.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
-                Tool.Rule.overrideSpeed(blockLookup.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5f)
+                Tool.Rule.minesAndDrops(HolderSet.direct(provider.getOrThrow(BlockItemIds.COBWEB.block())), 15f),
+                Tool.Rule.overrideSpeed(provider.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
+                Tool.Rule.overrideSpeed(provider.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5f)
             ),
             1f,
             2,
